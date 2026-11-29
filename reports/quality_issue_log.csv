@@ -1,0 +1,17 @@
+issue_id,category,column_affected,description,evidence_count,classification,proposed_treatment,final_decision,evidence_pct
+QI-01,Missing Values,company,"94.31% kosong, struktural (non-korporat)",112593,Valid Unusual,Imputasi 'No Company' + flag has_company,Imputasi 'No Company' di Task C,94.3069
+QI-02,Missing Values,agent,"13.69% kosong, dominan channel Direct & Corporate",16340,Valid Unusual,Bandingkan 'No Agent' vs mode,Uji perbandingan di Task C1,13.6862
+QI-03,Missing Values,country,488 nilai kode negara kosong,488,Genuine Missing,Bandingkan 'Unknown' vs mode ('PRT'),Uji perbandingan di Task C1,0.4087
+QI-04,Missing Values,children,4 baris kosong (City Hotel Agt 2015),4,Genuine Missing,Imputasi median (0) atau drop,Imputasi 0 lalu ubah ke int,0.0034
+QI-05,Duplicates,all columns,"31,994 duplikat eksak, dominan Groups & Offline TA/TO",31994,Ambiguous (Error vs Group Booking),Drop vs retain duplicates,Uji di Sensitivity Analysis (Task C5),26.7979
+QI-06,Invalid Values,adr,1 baris adr negatif (-6.38),1,Genuine Error,Drop baris atau imputasi median,Drop 1 baris di Task C2,0.0008
+QI-07,Invalid Values,"adults, children, babies",180 reservasi total tamu = 0,180,Genuine Error,Drop 180 baris,Drop 180 baris di Task C2,0.1508
+QI-08,Invalid Values,stays_in_*_nights,715 reservasi durasi = 0 malam,715,Valid Unusual,Tandai dengan flag is_zero_night,Beri flag is_zero_night di Task C,0.5989
+QI-09,Invalid Values,adr,"1,959 baris adr = 0 (680 Complementary)",1959,Valid Unusual,Pertahankan + flag is_zero_adr,Pertahankan dengan flag is_zero_adr,1.6408
+QI-10,Inconsistent Categories,meal,"1,169 baris 'Undefined' (sama dengan 'SC')",1169,Inconsistent Label,Ubah 'Undefined' jadi 'SC',Standarisasi ke 'SC' di Task C2,0.9791
+QI-11,Inconsistent Categories,"market_segment, distribution_channel","Label 'Undefined' (2 segment, 5 channel)",7,Genuine Error,Drop 5 baris atau ubah 'Unknown',Tangani konsisten di Task C2,0.0059
+QI-12,Inconsistent Categories,country,"1,279 baris pakai kode 2 huruf 'CN'",1279,Inconsistent Format,Ubah 'CN' ke ISO-3 ('CHN'),Standarisasi 'CN' -> 'CHN',1.0713
+QI-13,Incorrect Data Types,"reservation_status_date, children, agent, company",Tanggal masih object; children/agent/company float64,119390,Type Mismatch,"Ubah ke datetime, int, dan string ID",Konversi tipe data di Task C2 & C3,100.0
+QI-14,Outliers,adr,1 baris ekstrem adr = 5400 (tertinggi ke-2: 510),1,Genuine Error,Drop 1 baris ekstrem,Drop 1 baris di Task C2,0.0008
+QI-15,Outliers,"adults, babies",12 baris adults 20-55; 2 baris babies 9-10,14,Mixed,"Filter babies >= 9, dokumentasi adults > 10",Filter babies >= 9 di Task C2,0.0117
+QI-16,Structural Inconsistencies,H1 & H2 vs hotels,"H1/H2 PascalCase, ada spasi & teks 'NULL', tanpa PK",119390,Structural Issue,"Trim spasi, samakan snake_case, buat booking_id",Integrasi & standarisasi di Task C4,100.0
