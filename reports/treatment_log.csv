@@ -1,0 +1,20 @@
+issue_id,kolom,treatment,baris_terdampak,dihitung_pada,justifikasi
+QI-01,company,Isi 'No Company' + flag has_company,112593,raw,94% kosong dan struktural (reservasi non-korporat); membuang atau mengisi modus akan menyesatkan.
+QI-02,agent,Isi 'No Agent' + flag has_agent,16340,raw,Missing berpola dengan channel (MAR); kategori baru tidak mendistorsi share agent 9 (hasil C1).
+QI-03,country,Isi 'Unknown',488,raw,Asal tamu tidak bisa ditebak; modus PRT akan mengubah profil kelompok PRT (hasil C1).
+QI-04,children,"Isi 0, ubah ke int",4,raw,"Hanya 4 baris, mayoritas tamu tanpa anak. Keempatnya akhirnya ikut ter-drop lewat QI-11."
+QI-05,semua kolom,Drop duplikat eksak (dataset utama),31980,setelah cleaning,Duplikat identik di 30 kolom tidak mungkin dibedakan dari booking kembar tanpa booking_id; dipilih drop untuk menghindari double counting. Dampaknya diuji di C5.
+QI-06,adr,Drop baris adr < 0,1,raw,Tarif negatif tidak masuk akal secara domain.
+QI-07,adults/children/babies,Drop total tamu = 0,180,raw,Reservasi tanpa tamu tidak logis.
+QI-08,stays_*_nights,"Flag is_zero_night, data dipertahankan",591,setelah cleaning,Mungkin day-use atau check-out hari yang sama; valid tapi tidak biasa.
+QI-09,adr,"Flag is_zero_adr, data dipertahankan",1643,setelah cleaning,"Sebagian Complementary (gratis), jadi valid; analisis tarif bisa memfilternya lewat flag."
+QI-10,meal,'Undefined' -> 'SC',1169,raw,Dokumentasi dataset: Undefined dan SC sama-sama berarti tanpa paket makan.
+QI-11,market_segment/channel,Drop baris Undefined,5,raw,Hanya 5 baris unik; label tidak informatif dan terlalu sedikit untuk dijadikan kategori sendiri.
+QI-12,country,'CN' -> 'CHN',1279,raw,Standar ISO-3 dipakai di seluruh kolom.
+QI-13,"tanggal, children, agent, company, boolean",Konversi tipe,119390,raw,"Tanggal -> datetime, ID -> string, 0/1 -> bool agar operasi dan analisis sesuai maknanya."
+QI-14,adr,Drop adr > 1000,1,raw,Nilai 5400 jauh dari tertinggi kedua (510) dan berstatus Canceled; dinilai salah input.
+QI-15,"adults, children, babies",Drop babies >= 9; flag is_large_group (adults > 10 atau children >= 10),2,raw,Bayi lebih banyak dari dewasa tidak logis (drop); grup besar mungkin booking grup nyata (hanya flag).
+QI-16,H1 & H2,"Samakan nama kolom, strip spasi, 'NULL' -> NaN, concat",119390,raw,Dilakukan di C4 lewat cln.bangun_hotel_gab.
+QI-17,is_repeated_guest,"Flag repeat_flag_conflict (0 tapi riwayat > 0), data dipertahankan",6237,raw,"Tidak bisa ditentukan kolom mana yang benar, jadi tidak diubah atau dibuang; tersedia fitur has_prior_history."
+QI-18,is_repeated_guest,"Flag repeat_flag_conflict (1 tapi riwayat 0), data dipertahankan",590,raw,Sama dengan QI-17.
+QI-19,reservation_status_date,"Flag status_date_mismatch, data dipertahankan",24,setelah cleaning,"Kemungkinan check-out lebih awal atau lebih lambat dari rencana; selisih kecil, bukan error pasti."
