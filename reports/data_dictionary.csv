@@ -1,33 +1,33 @@
-variable,dtype,n_unique,n_missing,min,max,sample_values,expected_values,description
-hotel,object,2,0,,,Resort Hotel | City Hotel,Resort Hotel | City Hotel,Tipe hotel (Resort Hotel atau City Hotel)
-is_canceled,int64,2,0,0.0,1.0,0 | 1,0 | 1,Indikator apakah reservasi dibatalkan (1 = ya / 0 = tidak)
-lead_time,int64,479,0,0.0,737.0,342 | 737 | 7,Integer >= 0,Jumlah hari antara tanggal pemesanan dan tanggal kedatangan
-arrival_date_year,int64,3,0,2015.0,2017.0,2015 | 2016 | 2017,2015 - 2017,Tahun kedatangan tamu
-arrival_date_month,object,12,0,,,July | August | September,January - December,Bulan kedatangan tamu
-arrival_date_week_number,int64,53,0,1.0,53.0,27 | 28 | 29,Integer 1 - 53,Nomor minggu kedatangan dalam setahun
-arrival_date_day_of_month,int64,31,0,1.0,31.0,1 | 2 | 3,Integer 1 - 31,Tanggal kedatangan dalam bulan
-stays_in_weekend_nights,int64,17,0,0.0,19.0,0 | 1 | 2,Integer >= 0,Jumlah malam menginap akhir pekan (Sabtu/Minggu)
-stays_in_week_nights,int64,35,0,0.0,50.0,0 | 1 | 2,Integer >= 0,Jumlah malam menginap hari kerja (Senin-Jumat)
-adults,int64,14,0,0.0,55.0,2 | 1 | 3,Integer >= 0 (total tamu > 0),Jumlah tamu dewasa
-children,float64,5,4,0.0,10.0,0.0 | 1.0 | 2.0,Integer >= 0,Jumlah tamu anak-anak
-babies,int64,5,0,0.0,10.0,0 | 1 | 2,Integer >= 0,Jumlah tamu bayi
-meal,object,5,0,,,BB | FB | HB,BB | HB | FB | SC | Undefined,Jenis paket makan yang dipesan
-country,object,177,488,,,PRT | GBR | USA,Kode ISO-3 (3 huruf),Kode negara asal tamu (ISO 3166-1 alpha-3)
-market_segment,object,8,0,,,Direct | Corporate | Online TA,Online TA | Offline TA/TO | Groups | Direct | Corporate | Complementary | Aviation,Segmen pasar pemesanan
-distribution_channel,object,5,0,,,Direct | Corporate | TA/TO,TA/TO | Direct | Corporate | GDS,Saluran distribusi pemesanan
-is_repeated_guest,int64,2,0,0.0,1.0,0 | 1,0 | 1,Indikator tamu berulang (1 = ya / 0 = tidak)
-previous_cancellations,int64,15,0,0.0,26.0,0 | 1 | 2,Integer >= 0,Jumlah reservasi sebelumnya yang dibatalkan tamu
-previous_bookings_not_canceled,int64,73,0,0.0,72.0,0 | 1 | 2,Integer >= 0,Jumlah reservasi sebelumnya yang tidak dibatalkan tamu
-reserved_room_type,object,10,0,,,C | A | D,Huruf A - P,Kode tipe kamar yang dipesan (anonim)
-assigned_room_type,object,12,0,,,C | A | D,Huruf A - P,Kode tipe kamar yang diberikan saat check-in (anonim)
-booking_changes,int64,21,0,0.0,21.0,3 | 4 | 0,Integer >= 0,Jumlah perubahan pada reservasi sebelum check-in/batal
-deposit_type,object,3,0,,,No Deposit | Refundable | Non Refund,No Deposit | Non Refund | Refundable,Jenis deposit yang dibayarkan tamu
-agent,float64,333,16340,1.0,535.0,304.0 | 240.0 | 303.0,Kode ID numerik / kosong,ID agen perjalanan yang melakukan pemesanan
-company,float64,352,112593,6.0,543.0,110.0 | 113.0 | 270.0,Kode ID numerik / kosong,ID perusahaan yang melakukan pemesanan/pembayaran
-days_in_waiting_list,int64,128,0,0.0,391.0,0 | 50 | 47,Integer >= 0,Jumlah hari reservasi berada di daftar tunggu
-customer_type,object,4,0,,,Transient | Contract | Transient-Party,Transient | Transient-Party | Contract | Group,Kategori tipe pelanggan reservasi
-adr,float64,8879,0,-6.38,5400.0,0.0 | 75.0 | 98.0,Float >= 0,Average Daily Rate (rata-rata tarif kamar per malam dalam EUR)
-required_car_parking_spaces,int64,5,0,0.0,8.0,0 | 1 | 2,Integer >= 0,Jumlah slot parkir mobil yang diminta tamu
-total_of_special_requests,int64,6,0,0.0,5.0,0 | 1 | 3,Integer >= 0,Jumlah permintaan khusus dari tamu
-reservation_status,object,3,0,,,Check-Out | Canceled | No-Show,Check-Out | Canceled | No-Show,Status terakhir reservasi
-reservation_status_date,object,926,0,,,2015-07-01 | 2015-07-02 | 2015-07-03,Tanggal format YYYY-MM-DD,Tanggal pembaruan status terakhir reservasi
+variable,raw_h1_h2_name,dtype,semantic_type,n_unique,n_missing,min,max,sample_values,expected_values,description
+hotel,- (kolom tambahan),str,Kategorikal Nominal,2,0,,,Resort Hotel | City Hotel,Resort Hotel | City Hotel,Tipe hotel (Resort Hotel atau City Hotel)
+is_canceled,IsCanceled,int64,Biner,2,0,0.0,1.0,0 | 1,0 | 1,Indikator apakah reservasi dibatalkan (1 = ya / 0 = tidak)
+lead_time,LeadTime,int64,Numerik Diskret,479,0,0.0,737.0,342 | 737 | 7,Integer >= 0,Jumlah hari antara tanggal pemesanan dan tanggal kedatangan
+arrival_date_year,ArrivalDateYear,int64,Numerik Diskret,3,0,2015.0,2017.0,2015 | 2016 | 2017,2015 - 2017,Tahun kedatangan tamu
+arrival_date_month,ArrivalDateMonth,str,Kategorikal Nominal,12,0,,,July | August | September,January - December,Bulan kedatangan tamu
+arrival_date_week_number,ArrivalDateWeekNumber,int64,Numerik Diskret,53,0,1.0,53.0,27 | 28 | 29,Integer 1 - 53,Nomor minggu kedatangan dalam setahun
+arrival_date_day_of_month,ArrivalDateDayOfMonth,int64,Numerik Diskret,31,0,1.0,31.0,1 | 2 | 3,Integer 1 - 31,Tanggal kedatangan dalam bulan
+stays_in_weekend_nights,StaysInWeekendNights,int64,Numerik Diskret,17,0,0.0,19.0,0 | 1 | 2,Integer >= 0,Jumlah malam menginap akhir pekan (Sabtu/Minggu)
+stays_in_week_nights,StaysInWeekNights,int64,Numerik Diskret,35,0,0.0,50.0,0 | 1 | 2,Integer >= 0,Jumlah malam menginap hari kerja (Senin-Jumat)
+adults,Adults,int64,Numerik Diskret,14,0,0.0,55.0,2 | 1 | 3,Integer >= 0 (total tamu > 0),Jumlah tamu dewasa
+children,Children,float64,Numerik Diskret,5,4,0.0,10.0,0.0 | 1.0 | 2.0,Integer >= 0,Jumlah tamu anak-anak
+babies,Babies,int64,Numerik Diskret,5,0,0.0,10.0,0 | 1 | 2,Integer >= 0,Jumlah tamu bayi
+meal,Meal,str,Kategorikal Nominal,5,0,,,BB | FB | HB,BB | HB | FB | SC | Undefined,Jenis paket makan yang dipesan
+country,Country,str,Kategorikal Nominal,177,488,,,PRT | GBR | USA,Kode ISO-3 (3 huruf),Kode negara asal tamu (ISO 3166-1 alpha-3)
+market_segment,MarketSegment,str,Kategorikal Nominal,8,0,,,Direct | Corporate | Online TA,Online TA | Offline TA/TO | Groups | Direct | Corporate | Complementary | Aviation (Undefined = anomali),Segmen pasar pemesanan
+distribution_channel,DistributionChannel,str,Kategorikal Nominal,5,0,,,Direct | Corporate | TA/TO,TA/TO | Direct | Corporate | GDS (Undefined = anomali),Saluran distribusi pemesanan
+is_repeated_guest,IsRepeatedGuest,int64,Biner,2,0,0.0,1.0,0 | 1,0 | 1,Indikator tamu berulang (1 = ya / 0 = tidak)
+previous_cancellations,PreviousCancellations,int64,Numerik Diskret,15,0,0.0,26.0,0 | 1 | 2,Integer >= 0,Jumlah reservasi sebelumnya yang dibatalkan tamu
+previous_bookings_not_canceled,PreviousBookingsNotCanceled,int64,Numerik Diskret,73,0,0.0,72.0,0 | 1 | 2,Integer >= 0,Jumlah reservasi sebelumnya yang tidak dibatalkan tamu
+reserved_room_type,ReservedRoomType,str,Kategorikal Nominal,10,0,,,C | A | D,"Kode huruf anonim A-P (teramati: A-H, L, P)",Kode tipe kamar yang dipesan (anonim)
+assigned_room_type,AssignedRoomType,str,Kategorikal Nominal,12,0,,,C | A | D,"Kode huruf anonim A-P (teramati: A-I, K, L, P)",Kode tipe kamar yang diberikan saat check-in (anonim)
+booking_changes,BookingChanges,int64,Numerik Diskret,21,0,0.0,21.0,3 | 4 | 0,Integer >= 0,Jumlah perubahan pada reservasi sebelum check-in/batal
+deposit_type,DepositType,str,Kategorikal Nominal,3,0,,,No Deposit | Refundable | Non Refund,No Deposit | Non Refund | Refundable,Jenis deposit yang dibayarkan tamu
+agent,Agent,float64,Identifier / Kode ID,333,16340,1.0,535.0,304.0 | 240.0 | 303.0,Kode ID numerik / kosong,ID agen perjalanan yang melakukan pemesanan
+company,Company,float64,Identifier / Kode ID,352,112593,6.0,543.0,110.0 | 113.0 | 270.0,Kode ID numerik / kosong,ID perusahaan yang melakukan pemesanan/pembayaran
+days_in_waiting_list,DaysInWaitingList,int64,Numerik Diskret,128,0,0.0,391.0,0 | 50 | 47,Integer >= 0,Jumlah hari reservasi berada di daftar tunggu
+customer_type,CustomerType,str,Kategorikal Nominal,4,0,,,Transient | Contract | Transient-Party,Transient | Transient-Party | Contract | Group,Kategori tipe pelanggan reservasi
+adr,ADR,float64,Numerik Kontinu,8879,0,-6.38,5400.0,0.0 | 75.0 | 98.0,Float >= 0,Average Daily Rate (rata-rata tarif kamar per malam dalam EUR)
+required_car_parking_spaces,RequiredCarParkingSpaces,int64,Numerik Diskret,5,0,0.0,8.0,0 | 1 | 2,Integer >= 0,Jumlah slot parkir mobil yang diminta tamu
+total_of_special_requests,TotalOfSpecialRequests,int64,Numerik Diskret,6,0,0.0,5.0,0 | 1 | 3,Integer >= 0,Jumlah permintaan khusus dari tamu
+reservation_status,ReservationStatus,str,Kategorikal Nominal,3,0,,,Check-Out | Canceled | No-Show,Check-Out | Canceled | No-Show,Status terakhir reservasi
+reservation_status_date,ReservationStatusDate,str,Tanggal / Waktu,926,0,,,2015-07-01 | 2015-07-02 | 2015-07-03,Tanggal format YYYY-MM-DD,Tanggal pembaruan status terakhir reservasi
