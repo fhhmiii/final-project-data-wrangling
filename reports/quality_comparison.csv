@@ -1,0 +1,6 @@
+indikator,before_pct,after_pct,delta_pp
+Completeness,96.61,100.0,3.39
+Uniqueness,73.2,100.0,26.8
+Validity,99.84,100.0,0.16
+Consistency,97.93,99.97,2.04
+Consistency (riwayat tamu),94.28,97.53,3.25

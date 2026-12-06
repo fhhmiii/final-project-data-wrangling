@@ -1,0 +1,9 @@
+check_id,category,check_name,status,detail
+VAL-01,Schema,Required columns exist,PASS,"clean=52 kolom, fakta=55 kolom, dim=4 kolom (missing=0)"
+VAL-02,Completeness,Zero missing values,PASS,"nulls: clean=0, fakta=0, dim=0"
+VAL-03,Data Types,Data types and date parsing valid,PASS,Semua tipe bool/int/float/string/datetime valid
+VAL-04,Domain,Values satisfy domain constraints,PASS,11/11 aturan domain terpenuhi
+VAL-05,Uniqueness,Identifiers and records unique,PASS,"booking_id_unique=True, source_row_id_unique=True, exact_dup=0, dim_key_unique=True"
+VAL-06,Consistency,Derived variables internally consistent,PASS,7/7 aturan konsistensi turunan cocok
+VAL-07,Integration,Merge preserves structure and totals,PASS,"rows=87221==87221, dim_groups=52, share_sum_1=True, dim_recomputed_match=True"
+VAL-08,Reproducibility,Pipeline reproduces saved processed data,PASS,"Output identik dari data/raw/: 87221 baris x 55 kolom, 52 baris dimensi"
