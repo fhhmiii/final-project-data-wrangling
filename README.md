@@ -2,7 +2,7 @@
 
 Proyek *end-to-end data wrangling* pada dataset pemesanan hotel (**Resort Hotel** & **City Hotel**) untuk mengaudit kualitas data, membersihkan dan mentransformasikan data secara reproduksibel, memvalidasi hasil secara otomatis, serta menjawab pertanyaan analitis bisnis berbasis bukti.
 
-> **Kaggle Publication:** `[Tautan Notebook Kaggle — akan ditambahkan setelah publikasi F2]`  
+> **Kaggle Publication:** https://www.kaggle.com/code/zadittaqwa/notebook6cf83063a0  
 > **Project Report:** [reports/final_report.md](reports/final_report.md)
 
 ---
@@ -147,4 +147,4 @@ Seluruh **8/8 pemeriksaan validasi otomatis (`VAL-01` s.d. `VAL-08`)** berstatus
 ## 7. Publication Links
 
 - **GitHub Repository:** https://github.com/fhhmiii/final-project-data-wrangling
-- **Kaggle Notebook:** `[Isi URL Kaggle Notebook publik di sini setelah Tahap F2 selesai]`
+- **Kaggle Notebook:** https://www.kaggle.com/code/zadittaqwa/notebook6cf83063a0
