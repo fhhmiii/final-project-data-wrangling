@@ -1,6 +1,6 @@
 # Hotel Booking Demand — Data Wrangling & Exploratory Analysis
 
-Proyek *end-to-end data wrangling* pada dataset pemesanan hotel (**Resort Hotel** & **City Hotel**) untuk mengaudit kualitas data, membersihkan dan mentransformasikan data secara reproduksibel, memvalidasi hasil secara otomatis, serta menjawab pertanyaan analitis bisnis berbasis bukti.
+Proyek akhir mata kuliah **Teknik Sampling dan Data Wrangling** (S1 Sains Data, Institut Teknologi Sepuluh Nopember / ITS) berupa *end-to-end data wrangling* pada dataset pemesanan hotel (**Resort Hotel** & **City Hotel**) untuk mengaudit kualitas data, membersihkan dan mentransformasikan data secara reproduksibel, memvalidasi hasil secara otomatis, serta menjawab pertanyaan analitis bisnis berbasis bukti.
 
 > **Kaggle Publication:** https://www.kaggle.com/code/zadittaqwa/notebook6cf83063a0  
 > **Project Report:** [reports/final_report.md](reports/final_report.md)
@@ -19,7 +19,7 @@ Tujuan utama proyek ini adalah menyiapkan dataset pemesanan hotel yang bersih, k
 
 ## 2. Dataset Description
 
-Dataset berasal dari **Hotel Booking Demand** (Antonio, Almeida, & Nunes, 2019) untuk periode kedatangan **Juli 2015 – Agustus 2017**, dengan unit observasi 1 baris = 1 catatan reservasi hotel.
+Dataset dipilih dari [Final Project Dataset Repository (DS-ITS)](https://github.com/neni1705/FinalProject_DataWrangling-DS-ITS/tree/488de37a5a559275194d62baa48812ce69d2307c/Dataset), yang bersumber dari dataset **Hotel Booking Demand** (Antonio, Almeida, & Nunes, 2019) untuk periode kedatangan **Juli 2015 – Agustus 2017**, dengan unit observasi 1 baris = 1 catatan reservasi hotel. Seluruh berkas data mentah asli dipertahankan tanpa modifikasi di direktori `data/raw/`.
 
 ### Data Mentah (`data/raw/`)
 | File | Baris | Kolom | Deskripsi |
@@ -61,13 +61,14 @@ Dataset berasal dari **Hotel Booking Demand** (Antonio, Almeida, & Nunes, 2019) 
 │   ├── cleaning.py           # Modul reusable pembersihan & integrasi H1/H2
 │   ├── transformation.py     # Modul reusable feature engineering, dimensi bulanan, encoding/scaling
 │   └── validation.py         # Suite validasi otomatis (VAL-01 s.d. VAL-08) & komparasi kualitas
+├── .gitignore
 ├── README.md
 └── requirements.txt
 ```
 
 ---
 
-## 3. Metodologi
+## 3. Methodology
 
 Pipeline dikerjakan secara berurutan melalui lima tahap utama:
 
@@ -131,16 +132,18 @@ Seluruh **8/8 pemeriksaan validasi otomatis (`VAL-01` s.d. `VAL-08`)** berstatus
    2. `notebooks/02_quality_assessment.ipynb` — audit kualitas & menghasilkan `reports/quality_issue_log.csv`
    3. `notebooks/03_cleaning_transformation.ipynb` — cleaning, transformasi, integrasi (`src/cleaning.py`, `src/transformation.py`) & menghasilkan `data/processed/*`
    4. `notebooks/04_validation_eda.ipynb` — validasi otomatis `src/validation.py` (`PASS/FAIL`) & analisis eksploratif
+   5. `notebooks/05_kaggle_publication.ipynb` *(opsional)* — notebook gabungan *end-to-end* untuk publikasi di Kaggle
 
 ---
 
 ## 6. Member Contributions
 
-
 | Nama Anggota | NIM | Peran / Kontribusi |
 |---|---|---|
-| `M. Khoiruz Zadit Taqwa` | `5052251003` | `Data Understanding (Task A), Cleaning and  Transformation (Task C), Kaggle Publication (Task F)` |
-| `Muhammad Fahmi Ma'arif` | `5052251041` | `Quality Assessment (Task B), Integration (Task D), EDA (Task E)` |
+| M. Khoiruz Zadit Taqwa | 5052251003 | Data Understanding (Task A), Cleaning, Transformation & Integration (Task C), Kaggle Publication & Documentation (Task F) |
+| Muhammad Fahmi Ma'arif | 5052251041 | Data Quality Assessment (Task B), Data Validation & Reproducibility (Task D), EDA & Interpretation (Task E), GitHub Repository & Documentation (Task F) |
+
+Kontribusi teknis masing-masing anggota terdokumentasi secara transparan melalui *commit history* pada repositori GitHub ini. Kedua anggota telah meninjau dan memahami keseluruhan alur kerja pipeline dari data mentah hingga validasi dan interpretasi hasil.
 
 ---
 
@@ -148,3 +151,26 @@ Seluruh **8/8 pemeriksaan validasi otomatis (`VAL-01` s.d. `VAL-08`)** berstatus
 
 - **GitHub Repository:** https://github.com/fhhmiii/final-project-data-wrangling
 - **Kaggle Notebook:** https://www.kaggle.com/code/zadittaqwa/notebook6cf83063a0
+
+---
+
+## 8. Academic Integrity, AI Disclosure & References
+
+### Pengungkapan Penggunaan Alat Bantu AI (*AI-Assisted Tools Disclosure*)
+Sesuai pedoman integritas akademik proyek, kelompok ini menggunakan alat bantu berbasis AI secara bertanggung jawab sebagai pendukung proses pengerjaan pada tahap-tahap berikut:
+
+| Tahap / Bagian | Alat Bantu AI | Peran Penggunaan |
+|---|---|---|
+| Task A (Data Understanding) | ChatGPT (GPT) | *Brainstorming* ide eksplorasi awal dan perumusan pertanyaan analitis |
+| Task B (Data Quality Assessment) | Gemini | Membantu menyusun kode notebook untuk mengidentifikasi dan mengaudit permasalahan kualitas data |
+| Task C (Cleaning & Transformation) | Claude | Membantu menulis kode notebook untuk menangani permasalahan kualitas data yang ditemukan pada Task B |
+| Task D (Data Validation & Reproducibility) | Gemini | Membantu menulis kode validasi otomatis dan perbandingan indikator kualitas data *before* vs *after* |
+| Task E (EDA & Interpretation) | Gemini | Membantu menulis kode visualisasi untuk analisis eksploratif (EDA) |
+| Task F (Kaggle Publication) | Claude | Membantu menggabungkan rangkaian notebook dari Task A hingga Task E menjadi notebook publikasi Kaggle |
+| Dokumentasi & Penyajian | Gemini | Membantu merapikan penulisan dan struktur Markdown pada dokumentasi proyek |
+
+Seluruh kode, keputusan metodologis, keluaran validasi otomatis, serta temuan analitis telah dijalankan, diverifikasi, dan dipahami sepenuhnya oleh kedua anggota kelompok tanpa fabrikasi data maupun hasil.
+
+### Referensi & Sumber Data
+- **Repositori Dataset Mata Kuliah:** [FinalProject_DataWrangling-DS-ITS — Dataset](https://github.com/neni1705/FinalProject_DataWrangling-DS-ITS/tree/488de37a5a559275194d62baa48812ce69d2307c/Dataset)
+- **Sumber Dataset Asli:** Antonio, N., de Almeida, A., & Nunes, L. (2019). *Hotel booking demand datasets*. Data in Brief, 22, 41–49. https://doi.org/10.1016/j.dib.2018.11.126
