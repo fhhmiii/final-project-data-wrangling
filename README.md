@@ -154,22 +154,11 @@ Kontribusi teknis masing-masing anggota terdokumentasi secara transparan melalui
 
 ---
 
-## 8. Academic Integrity, AI Disclosure & References
+## 8. Academic Integrity, AI Usage Disclosure & References
 
-### Pengungkapan Penggunaan Alat Bantu AI (*AI-Assisted Tools Disclosure*)
-Sesuai pedoman integritas akademik proyek, kelompok ini menggunakan alat bantu berbasis AI secara bertanggung jawab sebagai pendukung proses pengerjaan pada tahap-tahap berikut:
-
-| Tahap / Bagian | Alat Bantu AI | Peran Penggunaan |
-|---|---|---|
-| Task A (Data Understanding) | ChatGPT (GPT) | *Brainstorming* ide eksplorasi awal dan perumusan pertanyaan analitis |
-| Task B (Data Quality Assessment) | Gemini | Membantu menyusun kode notebook untuk mengidentifikasi dan mengaudit permasalahan kualitas data |
-| Task C (Cleaning & Transformation) | Claude | Membantu menulis kode notebook untuk menangani permasalahan kualitas data yang ditemukan pada Task B |
-| Task D (Data Validation & Reproducibility) | Gemini | Membantu menulis kode validasi otomatis dan perbandingan indikator kualitas data *before* vs *after* |
-| Task E (EDA & Interpretation) | Gemini | Membantu menulis kode visualisasi untuk analisis eksploratif (EDA) |
-| Task F (Kaggle Publication) | Claude | Membantu menggabungkan rangkaian notebook dari Task A hingga Task E menjadi notebook publikasi Kaggle |
-| Dokumentasi & Penyajian | Gemini | Membantu merapikan penulisan dan struktur Markdown pada dokumentasi proyek |
-
-Seluruh kode, keputusan metodologis, keluaran validasi otomatis, serta temuan analitis telah dijalankan, diverifikasi, dan dipahami sepenuhnya oleh kedua anggota kelompok tanpa fabrikasi data maupun hasil.
+- Seluruh angka kualitas data, hasil validasi (`8/8 PASS`), temuan analitis, dan grafik dihasilkan langsung dari eksekusi pipeline Python pada dataset asli di [data/raw/](data/raw/) (`H1.csv`, `H2.csv`, dan `hotels.csv`) tanpa fabrikasi.
+- Kedua anggota memahami, memverifikasi, dan bertanggung jawab penuh atas seluruh kode, keputusan metodologis, serta laporan yang dikumpulkan.
+- **Penggunaan Alat Bantu AI:** Alat bantu AI (*LLM coding & documentation assistants*) digunakan secara selektif sebagai pendukung *brainstorming*, asistensi penyusunan serta *refactoring* kode, dan perapian dokumentasi Markdown (`README.md` & `reports/final_report.md`). Seluruh perancangan alur kerja, keputusan metodologis, eksekusi pipeline, dan verifikasi hasil akhir dilakukan serta dipahami sepenuhnya oleh kedua anggota kelompok.
 
 ### Referensi & Sumber Data
 - **Repositori Dataset Mata Kuliah:** [FinalProject_DataWrangling-DS-ITS — Dataset](https://github.com/neni1705/FinalProject_DataWrangling-DS-ITS/tree/488de37a5a559275194d62baa48812ce69d2307c/Dataset)
